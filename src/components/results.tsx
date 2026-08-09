@@ -21,7 +21,6 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@/components/ui/separator'
 import { getRecommendations } from '@/lib/recommendations'
 import { formatPrice, mapCourseToLabel } from '@/lib/utils'
-import { laptops } from '@/data/laptops'
 import { StudentAdvice } from '@/components/student-advice'
 import type { QuizAnswers, ScoredLaptop } from '@/types'
 
@@ -51,7 +50,7 @@ export function Results({ answers, onRestart }: ResultsProps) {
     }
   }
 
-  const compareLaptops = laptops.filter((l) => selectedCompare.includes(l.id))
+  const compareLaptops = recommendations.filter((l) => selectedCompare.includes(l.id))
 
   if (showCompare && compareLaptops.length > 0) {
     return (
