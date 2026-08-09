@@ -18,7 +18,6 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Separator } from '@/components/ui/separator'
 import { getRecommendations } from '@/lib/recommendations'
 import { formatPrice, mapCourseToLabel } from '@/lib/utils'
 import { StudentAdvice } from '@/components/student-advice'
@@ -57,7 +56,6 @@ export function Results({ answers, onRestart }: ResultsProps) {
       <CompareView
         laptops={compareLaptops}
         onBack={() => setShowCompare(false)}
-        answers={answers}
       />
     )
   }
@@ -253,11 +251,9 @@ function Detail({ label, value }: { label: string; value: string }) {
 function CompareView({
   laptops,
   onBack,
-  answers,
 }: {
   laptops: ScoredLaptop[]
   onBack: () => void
-  answers: Partial<QuizAnswers>
 }) {
   return (
     <div className="min-h-screen">
